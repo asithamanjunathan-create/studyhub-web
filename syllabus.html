@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Syllabus | StudyHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <h2>📘 Syllabus</h2>
+    </div>
+
+    <div class="dept-select-box">
+        <h3>Select Your Department</h3>
+        <select id="dept" onchange="showSyllabus()">
+            <option value="">Choose Department</option>
+            <option value="aids">AI & DS</option>
+            <option value="cse">Computer Science (CSE)</option>
+            <option value="it">Information Technology (IT)</option>
+            <option value="ece">ECE</option>
+            <option value="eee">EEE</option>
+            <option value="mech">Mechanical Engineering</option>
+        </select>
+    </div>
+
+    <div id="syllabus-container"></div>
+
+    <script>
+        function showSyllabus() {
+            let dept = document.getElementById("dept").value;
+            let box = document.getElementById("syllabus-container");
+
+            if (dept === "aids") {
+                box.innerHTML = `
+            <h2>AI & DS – Syllabus</h2>
+            <ul>
+                <li>Mathematics for AI</li>
+                <li>Python & Data Structures</li>
+                <li>Machine Learning</li>
+                <li>Deep Learning</li>
+                <li>Database Management</li>
+            </ul>
+        `;
+            }
+
+            if (dept === "cse") {
+                box.innerHTML = `
+            <h2>CSE – Syllabus</h2>
+            <ul>
+                <li>Programming in C</li>
+                <li>Data Structures</li>
+                <li>Operating Systems</li>
+                <li>Computer Networks</li>
+                <li>Java Programming</li>
+            </ul>
+        `;
+            }
+        }
+    </script>
+
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>

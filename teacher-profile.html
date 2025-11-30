@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Profile – StudyHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef1ff;
+        }
+
+        header {
+            background: #3341ff;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #3341ff, #5f6fff);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+            background: #ddd;
+        }
+
+        .edit-btn {
+            margin-top: 10px;
+            background: white;
+            color: #3341ff;
+            padding: 10px 18px;
+            border-radius: 20px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .section {
+            background: white;
+            padding: 18px;
+            margin: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 18px;
+            color: #3341ff;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 16px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+        }
+
+        .save-btn {
+            width: 100%;
+            background: #3341ff;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .save-btn:hover {
+            background: #1d29cc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Teacher Profile</header>
+
+    <div class="profile-header">
+        <img src="" id="photoPreview" class="profile-photo">
+        <br>
+        <button class="edit-btn" onclick="document.getElementById('photoInput').click()">Change Photo</button>
+        <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="loadPhoto()">
+    </div>
+
+    <div class="section">
+        <div class="section-title">Basic Information</div>
+
+        <input type="text" id="name" placeholder="Teacher Name">
+
+        <select id="dept">
+            <option value="">Select Department</option>
+            <option>AI & DS</option>
+            <option>CSE</option>
+            <option>IT</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+        </select>
+
+        <input type="text" id="position" placeholder="Position (Ex: HOD, Assistant Professor)">
+
+        <textarea id="bio" rows="3" placeholder="Short introduction about yourself..."></textarea>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Contact Details</div>
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="text" id="phone" placeholder="Phone Number">
+    </div>
+
+    <div class="section">
+        <div class="section-title">Subjects Handling</div>
+        <textarea id="subjects" rows="3" placeholder="Example: Data Structures, AI, Machine Learning..."></textarea>
+    </div>
+
+    <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+
+    <script>
+        function loadPhoto() {
+            const file = document.getElementById("photoInput").files[0];
+            document.getElementById("photoPreview").src = URL.createObjectURL(file);
+        }
+
+        function saveProfile() {
+            alert("Teacher profile saved successfully!");
+        }
+    </script>
+
+</body>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Teacher Profile | StudyHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-card {
+            width: 90%;
+            max-width: 400px;
+            background: white;
+            margin: 40px auto;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .profile-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: 1px solid #bbb;
+        }
+
+        .save-btn {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 90%;
+            margin-top: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .menu-buttons a {
+            display: block;
+            margin: 10px auto;
+            padding: 12px;
+            width: 80%;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="profile-card">
+
+        <div class="profile-photo">
+            <img id="profileImage" src="default.png">
+        </div>
+
+        <input type="file" accept="image/*" id="photoInput">
+
+        <h2 id="displayName"></h2>
+        <p id="displayDept"></p>
+        <p id="displayPosition"></p>
+        <p id="displayBio"></p>
+        <p id="displaySubjects"></p>
+        <p id="displayEmail"></p>
+        <p id="displayPhone"></p>
+
+        <hr>
+
+        <h3>Edit Your Profile</h3>
+
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <select id="dept">
+            <option value="">Select Department</option>
+            <option value="AI & DS">AI & DS</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="MECH">MECH</option>
+        </select>
+
+        <input type="text" id="position" placeholder="Position (Ex: HOD, Professor)">
+        <input type="text" id="subjects" placeholder="Subjects Handling (Ex: AI, ML)">
+        <textarea id="bio" placeholder="Write your bio..."></textarea>
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="phone" placeholder="Phone Number">
+
+        <button class="save-btn" onclick="saveProfile()">Save Profile</button>
+
+        <div class="menu-buttons">
+            <a href="materials.html">📚 Study Materials</a>
+            <a href="dashboard.html">🏠 Back to Dashboard</a>
+        </div>
+
+    </div>
+
+    <script>
+        // PHOTO UPLOAD
+        document.getElementById("photoInput").addEventListener("change", function () {
+            let reader = new FileReader();
+            reader.onload = () => {
+                document.getElementById("profileImage").src = reader.result;
+                localStorage.setItem("teacherPhoto", reader.result);
+            };
+            reader.readAsDataURL(this.files[0]);
+        });
+
+        // SAVE PROFILE
+        function saveProfile() {
+            localStorage.setItem("teacherName", document.getElementById("name").value);
+            localStorage.setItem("teacherDept", document.getElementById("dept").value);
+            localStorage.setItem("teacherPosition", document.getElementById("position").value);
+            localStorage.setItem("teacherSubjects", document.getElementById("subjects").value);
+            localStorage.setItem("teacherBio", document.getElementById("bio").value);
+            localStorage.setItem("teacherEmail", document.getElementById("email").value);
+            localStorage.setItem("teacherPhone", document.getElementById("phone").value);
+
+            loadProfile();
+        }
+
+        // LOAD PROFILE
+        function loadProfile() {
+            if (localStorage.getItem("teacherPhoto")) {
+                document.getElementById("profileImage").src = localStorage.getItem("teacherPhoto");
+            }
+            document.getElementById("displayName").innerHTML = localStorage.getItem("teacherName") || "Your Name";
+            document.getElementById("displayDept").innerHTML = localStorage.getItem("teacherDept") || "Department";
+            document.getElementById("displayPosition").innerHTML = localStorage.getItem("teacherPosition") || "Position";
+            document.getElementById("displaySubjects").innerHTML = localStorage.getItem("teacherSubjects") || "Subjects Handling";
+            document.getElementById("displayBio").innerHTML = localStorage.getItem("teacherBio") || "Bio";
+            document.getElementById("displayEmail").innerHTML = localStorage.getItem("teacherEmail") || "Email";
+            document.getElementById("displayPhone").innerHTML = localStorage.getItem("teacherPhone") || "Phone";
+        }
+
+        loadProfile();
+    </script>
+
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>

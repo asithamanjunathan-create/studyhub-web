@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub – Teacher Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f1f4ff;
+        }
+
+        header {
+            background: #3339ff;
+            padding: 20px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* Profile */
+        .profile-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .profile-box h2 {
+            margin: 0;
+            color: #3339ff;
+        }
+
+        .profile-box p {
+            margin-top: 6px;
+            color: #444;
+        }
+
+        /* Options */
+        .menu-card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.02);
+            background: #eaefff;
+        }
+
+        .menu-card h3 {
+            margin: 0;
+            color: #3339ff;
+        }
+
+        .menu-card p {
+            margin-top: 6px;
+            color: #444;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>StudyHub – Teacher Dashboard</header>
+
+    <div class="container">
+
+        <!-- Teacher Profile Section -->
+        <div class="profile-box">
+            <h2 id="teacherName">Teacher Name</h2>
+            <p id="teacherDept">Department</p>
+        </div>
+
+        <!-- MENUS -->
+        <div class="menu-card" onclick="openPage('create-group.html')">
+            <h3>👥 Create Class / Group</h3>
+            <p>Create a new class or study group for students.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('invite-students.html')">
+            <h3>📩 Invite Students</h3>
+            <p>Send group invite links or add students manually.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('post-announcement.html')">
+            <h3>📢 Post Announcements</h3>
+            <p>Notify students about important updates.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('upload-materials.html')">
+            <h3>📘 Upload Study Materials</h3>
+            <p>Upload notes, PDFs, books, assignments.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('department-materials.html')">
+            <h3>📚 Department Materials</h3>
+            <p>Manage syllabus, past papers & books for your department.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Temporary data (can be replaced with login system)
+        document.getElementById("teacherName").innerText = "Your Teacher Name";
+        document.getElementById("teacherDept").innerText = "CSE Department";
+
+        function openPage(page) {
+            alert("Page will open soon: " + page);
+            // Later: window.location.href = page;
+        }
+    </script>
+
+</body>
+
+</html>C:\Users\ELCOT\Downloads\studyhub pp\html site\dashboard\student-profile.html

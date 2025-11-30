@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Create Profile</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f7f7f7;
+            padding: 20px;
+        }
+
+        .box {
+            width: 350px;
+            background: white;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ddd;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background: black;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>Create Your Profile</h2>
+        <input type="text" id="fullname" placeholder="Full Name">
+        <select id="dept">
+            <option value="">Select Department</option>
+            <option>AI&DS</option>
+            <option>CS</option>
+            <option>IT</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+        <select id="year">
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+        <input type="text" id="phone" placeholder="Phone Number">
+        <input type="email" id="email" placeholder="Email">
+        <label>Upload Photo</label>
+        <input type="file" id="photo">
+        <img id="preview" src="">
+        <button onclick="saveProfile()">Save Profile</button>
+    </div>
+    <script src="profile.js"></script>
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>

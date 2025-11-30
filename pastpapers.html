@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Past Question Papers | StudyHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <h2>📄 Past Question Papers</h2>
+    </div>
+
+    <div class="dept-select-box">
+        <h3>Select Department</h3>
+        <select id="paperDept" onchange="showPapers()">
+            <option value="">Choose Department</option>
+            <option value="aids">AI & DS</option>
+            <option value="cse">CSE</option>
+            <option value="ece">ECE</option>
+        </select>
+    </div>
+
+    <div id="paper-container"></div>
+
+    <script>
+        function showPapers() {
+            let dept = document.getElementById("paperDept").value;
+            let box = document.getElementById("paper-container");
+
+            if (dept === "aids") {
+                box.innerHTML = `
+            <h2>AI & DS – Question Papers</h2>
+            <ul>
+                <li><a href="#">Machine Learning – 2022</a></li>
+                <li><a href="#">Python – 2021</a></li>
+                <li><a href="#">Data Structures – 2020</a></li>
+            </ul>
+        `;
+            }
+
+            if (dept === "cse") {
+                box.innerHTML = `
+            <h2>CSE – Question Papers</h2>
+            <ul>
+                <li><a href="#">C Programming – 2023</a></li>
+                <li><a href="#">Operating Systems – 2022</a></li>
+                <li><a href="#">Computer Networks – 2021</a></li>
+            </ul>
+        `;
+            }
+
+            if (dept === "ece") {
+                box.innerHTML = `
+            <h2>ECE – Question Papers</h2>
+            <ul>
+                <li><a href="#">Digital Electronics – 2022</a></li>
+                <li><a href="#">Signals & Systems – 2021</a></li>
+                <li><a href="#">Circuits – 2020</a></li>
+            </ul>
+        `;
+            }
+        }
+    </script>
+
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>

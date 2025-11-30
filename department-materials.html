@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Materials – StudyHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #eef1ff;
+        }
+
+        header {
+            background: #3341ff;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+        }
+
+        .section {
+            background: white;
+            padding: 18px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3341ff;
+            margin-bottom: 10px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .download-btn {
+            background: #3341ff;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .download-btn:hover {
+            background: #1d29cc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>Department Materials</header>
+
+    <div class="container">
+
+        <!-- Department Dropdown -->
+        <select id="deptSelect" onchange="loadDepartment()">
+            <option value="">Select Department</option>
+            <option>CSE</option>
+            <option>IT</option>
+            <option>AI & DS</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>Mechanical</option>
+            <option>Civil</option>
+        </select>
+
+        <!-- Search Bar -->
+        <input type="text" id="searchBox" placeholder="Search materials..." onkeyup="applySearch()">
+
+        <div id="contentArea"></div>
+
+    </div>
+
+    <script>
+        // REAL-TIME DEPARTMENT DATA
+        const departmentData = {
+            "CSE": {
+                syllabus: [
+                    { name: "Programming in C", file: "c_syllabus.pdf" },
+                    { name: "DBMS Syllabus", file: "dbms_syllabus.pdf" }
+                ],
+                books: [
+                    { name: "DSA by Reema Thareja", file: "dsa_book.pdf" },
+                    { name: "OS by Galvin", file: "os_book.pdf" }
+                ],
+                materials: [
+                    { name: "C Notes PDF", file: "c_notes.pdf" },
+                    { name: "DBMS Notes", file: "dbms_notes.pdf" }
+                ],
+                questionPapers: [
+                    { name: "CSE Sem 1 – 2023", file: "sem1_2023.pdf" },
+                    { name: "CSE Sem 2 – 2024", file: "sem2_2024.pdf" }
+                ],
+                timetable: [
+                    "Period 1: C Programming",
+                    "Period 2: Maths",
+                    "Period 3: DSA Lab",
+                ]
+            },
+
+            "AI & DS": {
+                syllabus: [
+                    { name: "Python Syllabus", file: "python_syllabus.pdf" },
+                    { name: "ML Syllabus", file: "ml_syllabus.pdf" }
+                ],
+                books: [
+                    { name: "Hands-on ML", file: "hands_on_ml.pdf" }
+                ],
+                materials: [
+                    { name: "ML Algorithms", file: "ml_algorithms.pdf" }
+                ],
+                questionPapers: [
+                    { name: "AIDS 2023", file: "aids_2023.pdf" }
+                ],
+                timetable: [
+                    "Period 1: Python",
+                    "Period 2: Maths",
+                    "Period 3: ML Lab",
+                ]
+            },
+
+            "IT": { syllabus: [], books: [], materials: [], questionPapers: [], timetable: [] },
+            "ECE": { syllabus: [], books: [], materials: [], questionPapers: [], timetable: [] },
+            "EEE": { syllabus: [], books: [], materials: [], questionPapers: [], timetable: [] },
+            "Mechanical": { syllabus: [], books: [], materials: [], questionPapers: [], timetable: [] },
+            "Civil": { syllabus: [], books: [], materials: [], questionPapers: [], timetable: [] }
+        };
+
+        let activeDept = "";
+
+        // Load Department Content
+        function loadDepartment() {
+            activeDept = document.getElementById("deptSelect").value;
+            applySearch();
+        }
+
+        // Search + Display
+        function applySearch() {
+            if (!activeDept) {
+                document.getElementById("contentArea").innerHTML = "";
+                return;
+            }
+
+            let searchTerm = document.getElementById("searchBox").value.toLowerCase();
+            let dept = departmentData[activeDept];
+
+            let html = "";
+
+            html += createSection("📘 Syllabus", dept.syllabus, searchTerm);
+            html += createSection("📚 Books", dept.books, searchTerm);
+            html += createSection("📄 Study Materials", dept.materials, searchTerm);
+            html += createSection("📝 Past Question Papers", dept.questionPapers, searchTerm);
+
+            // Time Table (no download)
+            if (dept.timetable.length > 0) {
+                html += `
+                <div class="section">
+                    <div class="title">⏰ Time Table</div>
+                    <ul>
+                        ${dept.timetable.map(item => `<li>${item}</li>`).join("")}
+                    </ul>
+                </div>
+            `;
+            }
+
+            document.getElementById("contentArea").innerHTML = html;
+        }
+
+        function createSection(title, items, searchTerm) {
+            let filtered = items.filter(i =>
+                i.name.toLowerCase().includes(searchTerm)
+            );
+
+            if (filtered.length === 0) return "";
+
+            return `
+            <div class="section">
+                <div class="title">${title}</div>
+                ${filtered.map(i => `
+                    <div class="item-row">
+                        <span>${i.name}</span>
+                        <button class="download-btn" onclick="downloadFile('${i.file}')">Download</button>
+                    </div>
+                `).join("")}
+            </div>
+        `;
+        }
+
+        function downloadFile(fileName) {
+            alert("Downloading: " + fileName);
+            // NOTE: When you add real PDFs, store them in the same folder.
+            // Then change this to:
+            // window.location.href = fileName;
+        }
+    </script>
+
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>

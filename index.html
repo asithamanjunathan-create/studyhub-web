@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHub Dashboard</title>
+    <style>
+        /* Background */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #4f6cff, #00d4ff);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        nav button {
+            margin: 5px;
+            padding: 10px 14px;
+            border: none;
+            background: #4f6cff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            background: #2d44e0;
+        }
+
+        /* Sections */
+        section {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        /* Dashboard Cards */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            flex: 1 0 120px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .card img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        /* Profile Cards */
+        .profile-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .profile-photo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #4f6cff;
+            margin-bottom: 10px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #4f6cff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .save-btn:hover {
+            background: #2d44e0;
+        }
+
+        /* Back Button */
+        .back-btn {
+            margin-bottom: 10px;
+            background: #888;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #555;
+        }
+
+        /* Logout */
+        #logoutBtn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #d9534f;
+            color: white;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #logoutBtn:hover {
+            background: #b52a2a;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <script>
+        if (!localStorage.getItem("loggedInUser")) { window.location.href = "login.html"; }
+    </script>
+
+    <header>StudyHub App</header>
+    <button id="logoutBtn" onclick="logout()">Logout</button>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <button onclick="showSection('dashboard')">Dashboard</button>
+        <button onclick="showSection('studentProfile')">Student Profile</button>
+        <button onclick="showSection('teacherProfile')">Teacher Profile</button>
+        <button onclick="showSection('materials')">Materials</button>
+        <button onclick="showSection('syllabus')">Syllabus</button>
+        <button onclick="showSection('books')">Books</button>
+        <button onclick="showSection('notes')">Notes</button>
+        <button onclick="showSection('pastpapers')">Past Papers</button>
+        <button onclick="showSection('timetable')">Time Table</button>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="active">
+        <h2>Welcome, <span id="userName"></span>!</h2>
+        <p>Department: <span id="userDept"></span> | Year: <span id="userYear"></span></p>
+        <img id="userPhoto" src="images/default.png"
+            style="width:120px;height:120px;border-radius:50%;border:3px solid #fff;margin-top:10px;">
+
+        <div class="container">
+            <div class="card" onclick="showSection('studentProfile')">
+                <img src="images/student.png">
+                Student Profile
+            </div>
+            <div class="card" onclick="showSection('teacherProfile')">
+                <img src="images/teacher.png">
+                Teacher Profile
+            </div>
+            <div class="card" onclick="showSection('materials')">
+                <img src="images/materials.png">
+                Study Materials
+            </div>
+            <div class="card" onclick="showSection('syllabus')">
+                <img src="images/syllabus.png">
+                Syllabus
+            </div>
+            <div class="card" onclick="showSection('books')">
+                <img src="images/books.png">
+                Books
+            </div>
+            <div class="card" onclick="showSection('notes')">
+                <img src="images/notes.png">
+                Notes
+            </div>
+            <div class="card" onclick="showSection('pastpapers')">
+                <img src="images/pastpapers.png">
+                Past Papers
+            </div>
+            <div class="card" onclick="showSection('timetable')">
+                <img src="images/timetable.png">
+                Time Table
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTIONS EXAMPLE -->
+    <section id="studentProfile">
+        <button class="back-btn" onclick="showSection('dashboard')">← Back</button>
+        <div class="profile-card">
+            <h2>Student Profile</h2>
+            <div class="profile-photo"><img id="studentPhotoPreview" src="images/default.png"></div>
+            <input type="file" accept="image/*" onchange="studentPhotoUpload(this)">
+            <input type="text" id="studentName" placeholder="Name">
+            <select id="studentDept">
+                <option value="">Select Department</option>
+                <option>AADS</option>
+                <option>CS</option>
+            </select>
+            <select id="studentYear">
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+            </select>
+            <textarea id="studentBio" placeholder="Bio"></textarea>
+            <button class="save-btn" onclick="saveStudentProfile()">Save Profile</button>
+        </div>
+    </section>
+
+    <!-- Add other sections with back-btn similarly -->
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+        function logout() {
+            localStorage.removeItem("loggedInUser");
+            window.location.href = "login.html";
+        }
+        const username = localStorage.getItem("loggedInUser");
+        const profileData = JSON.parse(localStorage.getItem("profile_" + username) || "{}");
+        document.getElementById("userName").textContent = profileData.fullname || username;
+        document.getElementById("userDept").textContent = profileData.dept || "";
+        document.getElementById("userYear").textContent = profileData.year || "";
+        document.getElementById("userPhoto").src = profileData.photo || "images/default.png";
+        function studentPhotoUpload(input) {
+            const reader = new FileReader();
+            reader.onload = () => { document.getElementById("studentPhotoPreview").src = reader.result; }
+            reader.readAsDataURL(input.files[0]);
+        }
+        function saveStudentProfile() {
+            const data = {
+                name: document.getElementById("studentName").value,
+                dept: document.getElementById("studentDept").value,
+                year: document.getElementById("studentYear").value,
+                bio: document.getElementById("studentBio").value,
+                photo: document.getElementById("studentPhotoPreview").src
+            };
+            localStorage.setItem("studentProfile_" + username, JSON.stringify(data));
+            alert("Student profile saved!");
+        }
+    </script>
+</body>
+
+</html>

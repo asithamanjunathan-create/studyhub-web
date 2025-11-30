@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Study Notes | StudyHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <h2>📝 Study Notes</h2>
+    </div>
+
+    <div class="dept-select-box">
+        <h3>Select Department</h3>
+        <select id="notesDept" onchange="showNotes()">
+            <option value="">Choose Department</option>
+            <option value="aids">AI & DS</option>
+            <option value="cse">CSE</option>
+            <option value="ece">ECE</option>
+        </select>
+    </div>
+
+    <div id="notes-container"></div>
+
+    <script>
+        function showNotes() {
+            let dept = document.getElementById("notesDept").value;
+            let box = document.getElementById("notes-container");
+
+            if (dept === "aids") {
+                box.innerHTML = `
+            <h2>AI & DS – Notes</h2>
+            <ul>
+                <li><a href="#">Unit 1 – Python Basics (PDF)</a></li>
+                <li><a href="#">Unit 2 – Data Structures</a></li>
+                <li><a href="#">Unit 3 – Machine Learning Notes</a></li>
+                <li><a href="#">Unit 4 – SQL Basics</a></li>
+            </ul>
+        `;
+            }
+
+            if (dept === "cse") {
+                box.innerHTML = `
+            <h2>CSE – Notes</h2>
+            <ul>
+                <li><a href="#">C Programming Full Notes</a></li>
+                <li><a href="#">Data Structures – Unit Notes</a></li>
+                <li><a href="#">Operating Systems Notes</a></li>
+            </ul>
+        `;
+            }
+
+            if (dept === "ece") {
+                box.innerHTML = `
+            <h2>ECE – Notes</h2>
+            <ul>
+                <li><a href="#">Digital Electronics Notes</a></li>
+                <li><a href="#">Communication Systems Notes</a></li>
+                <li><a href="#">Circuit Theory Notes</a></li>
+            </ul>
+        `;
+            }
+        }
+    </script>
+
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>

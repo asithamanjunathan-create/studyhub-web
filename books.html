@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Books | StudyHub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <h2>📚 Books</h2>
+    </div>
+
+    <div class="dept-select-box">
+        <h3>Select Department</h3>
+        <select id="bookDept" onchange="showBooks()">
+            <option value="">Choose Department</option>
+            <option value="aids">AI & DS</option>
+            <option value="cse">CSE</option>
+        </select>
+    </div>
+
+    <div id="books-container"></div>
+
+    <script>
+        function showBooks() {
+            let dept = document.getElementById("bookDept").value;
+            let display = document.getElementById("books-container");
+
+            if (dept === "aids") {
+                display.innerHTML = `
+            <h2>AI & DS – Books</h2>
+            <ul>
+                <li>Hands-On Machine Learning – Aurélien Géron</li>
+                <li>Python Crash Course – Eric Matthes</li>
+                <li>Deep Learning – Ian Goodfellow</li>
+            </ul>
+        `;
+            }
+
+            if (dept === "cse") {
+                display.innerHTML = `
+            <h2>CSE – Books</h2>
+            <ul>
+                <li>Data Structures – Lipschutz</li>
+                <li>Operating Systems – Galvin</li>
+                <li>Computer Networks – Behrouz Forouzan</li>
+            </ul>
+        `;
+            }
+        }
+    </script>
+
+</body>
+
+</html>C:\Users\ELCOT\Downloads\studyhub pp\html site\dashboard\student-profile.html

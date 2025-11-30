@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyHub – Student Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f3f7ff;
+        }
+
+        header {
+            background: #4a6cf7;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* User Box */
+        .profile-box {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .profile-box h2 {
+            margin: 0;
+            color: #4a6cf7;
+            font-size: 22px;
+        }
+
+        .profile-box p {
+            margin-top: 6px;
+            color: #333;
+        }
+
+        /* Cards */
+        .menu-card {
+            background: white;
+            padding: 18px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-card:hover {
+            transform: scale(1.03);
+            background: #eef1ff;
+        }
+
+        .menu-card h3 {
+            margin: 0;
+            color: #4a6cf7;
+        }
+
+        .menu-card p {
+            margin-top: 6px;
+            color: #444;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>StudyHub – Student Dashboard</header>
+
+    <div class="container">
+
+        <!-- Student Details -->
+        <div class="profile-box">
+            <h2 id="studentName">Student Name</h2>
+            <p id="studentDept">Department – Year</p>
+        </div>
+
+        <!-- MENU CARDS -->
+        <div class="menu-card" onclick="openPage('study-materials.html')">
+            <h3>📘 Study Materials</h3>
+            <p>Download department-wise notes, books and materials.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('syllabus.html')">
+            <h3>📚 Syllabus</h3>
+            <p>View syllabus for your department semester-wise.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('past-papers.html')">
+            <h3>📝 Past Question Papers</h3>
+            <p>Previous year papers for exams.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('books.html')">
+            <h3>📖 Books</h3>
+            <p>Reference books recommended by teachers.</p>
+        </div>
+
+        <div class="menu-card" onclick="openPage('period-table.html')">
+            <h3>📅 Period Timetable</h3>
+            <p>Your class schedule updated department-wise.</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Load stored student data (optional future)
+        document.getElementById("studentName").innerText = "Your Name";
+        document.getElementById("studentDept").innerText = "Your Department – Year";
+
+        function openPage(page) {
+            alert("This page will open soon: " + page);
+            // future: window.location.href = page;
+        }
+    </script>
+
+</body>
+
+</html>

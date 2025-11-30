@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | StudyHub</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef1ff;
+        }
+
+        header {
+            background: #3341ff;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            width: 220px;
+            height: 120px;
+            margin: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            text-decoration: none;
+            color: #3341ff;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-btns {
+            margin: 20px auto;
+            text-align: center;
+        }
+
+        .login-btns button {
+            padding: 12px 24px;
+            margin: 0 10px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .student-btn {
+            background: #4CAF50;
+        }
+
+        .teacher-btn {
+            background: #FF5722;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>StudyHub Dashboard</header>
+
+    <div class="login-btns">
+        <button class="student-btn" onclick="login('student')">Student Login</button>
+        <button class="teacher-btn" onclick="login('teacher')">Teacher Login</button>
+    </div>
+
+    <div class="container" id="dashboardCards" style="display:none;">
+
+        <a href="student-profile.html" class="card" id="profileCard">Profile</a>
+        <a href="materials.html" class="card">Study Materials</a>
+        <a href="syllabus.html" class="card">Syllabus</a>
+        <a href="books.html" class="card">Books</a>
+        <a href="notes.html" class="card">Notes</a>
+        <a href="pastpapers.html" class="card">Past Papers</a>
+        <a href="timetable.html" class="card">Time Table</a>
+
+    </div>
+
+    <script>
+        let userType = "";
+
+        function login(type) {
+            userType = type;
+
+            alert(type.charAt(0).toUpperCase() + type.slice(1) + " logged in successfully!");
+
+            document.querySelector('.login-btns').style.display = 'none';
+            document.getElementById('dashboardCards').style.display = 'flex';
+
+            // Change profile link based on user type
+            let profileLink = type === 'student' ? 'student-profile.html' : 'teacher-profile.html';
+            document.getElementById('profileCard').setAttribute('href', profileLink);
+        }
+    </script>
+
+</body>
+
+</html><button onclick="showSection('dashboard')"
+    style="margin-bottom:10px;background:#888;color:white;padding:6px 12px;border:none;border-radius:6px;cursor:pointer;">←
+    Back</button>
